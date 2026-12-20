@@ -15,7 +15,7 @@ import { useMovies } from "./hooks/useMovies";
 import { useLocalStorageState } from "./hooks/useLocalStorageState";
 
 export default function App() {
-  const [query, setQuery] = useState("kung");
+  const [query, setQuery] = useState("");
   const [selectedId, setSelectedId] = useState<null | string>(null);
 
   const { movies, isLoading, error } = useMovies(query);

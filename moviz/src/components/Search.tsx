@@ -32,9 +32,10 @@ export default function Search({ query, setQuery }: SearchProps) {
       <input
         id="movie-search"
         ref={inputEl}
-        className="w-full rounded-xl border border-white/10 bg-white/6 py-3 pl-11 pr-4 text-sm text-white shadow-inner shadow-black/10 outline-none transition-all duration-200 placeholder:text-slate-500 hover:border-white/20 hover:bg-white/8 focus:border-amber-400/50 focus:bg-white/8 focus:ring-4 focus:ring-amber-400/10"
+        className="w-full rounded-xl border border-white/10 bg-white/6 py-3 pl-11 pr-4 text-sm text-white shadow-inner shadow-black/10 outline-none transition-all duration-200 placeholder:text-slate-500 hover:border-white/20 hover:bg-white/8 focus:border-amber-400/50 focus:bg-white/8 focus:ring-4 focus:ring-amber-400/10 disabled:cursor-not-allowed disabled:border-white/5 disabled:bg-white/2 disabled:text-slate-500 disabled:placeholder:text-slate-600 disabled:hover:border-white/5 disabled:hover:bg-white/2"
         type="search"
         placeholder="Search movies..."
+        disabled
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         autoComplete="off"
