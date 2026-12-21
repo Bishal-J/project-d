@@ -1,0 +1,135 @@
+{
+  "questions": [
+    {
+      "question": "Which HTML tag is used to define an unordered list?",
+      "options": ["<ol>", "<ul>", "<li>", "<list>"],
+      "correctOption": 1,
+      "points": 5
+    },
+    {
+      "question": "What does CSS stand for?",
+      "options": [
+        "Cascading Style Sheets",
+        "Computer Style Sheets",
+        "Creative Style System",
+        "Colorful Style Sheets"
+      ],
+      "correctOption": 0,
+      "points": 5
+    },
+    {
+      "question": "Which HTTP status code indicates that a resource was not found?",
+      "options": ["200", "301", "404", "500"],
+      "correctOption": 2,
+      "points": 5
+    },
+    {
+      "question": "Which method converts a JSON string into a JavaScript object?",
+      "options": [
+        "JSON.stringify()",
+        "JSON.parse()",
+        "JSON.toObject()",
+        "JSON.convert()"
+      ],
+      "correctOption": 1,
+      "points": 5
+    },
+    {
+      "question": "In React, which hook is primarily used for managing local component state?",
+      "options": ["useEffect", "useContext", "useState", "useRef"],
+      "correctOption": 2,
+      "points": 5
+    },
+    {
+      "question": "What is the time complexity of binary search on a sorted array?",
+      "options": ["O(n)", "O(n log n)", "O(log n)", "O(1)"],
+      "correctOption": 2,
+      "points": 8
+    },
+    {
+      "question": "Which JavaScript array method creates a new array with all elements that pass a test?",
+      "options": ["map()", "forEach()", "reduce()", "filter()"],
+      "correctOption": 3,
+      "points": 8
+    },
+    {
+      "question": "In TypeScript, which utility type makes all properties of an interface optional?",
+      "options": ["Required<T>", "Partial<T>", "Pick<T, K>", "Readonly<T>"],
+      "correctOption": 1,
+      "points": 8
+    },
+    {
+      "question": "Which SQL command is used to remove all rows from a table without logging individual row deletions?",
+      "options": ["DELETE", "DROP", "TRUNCATE", "REMOVE"],
+      "correctOption": 2,
+      "points": 8
+    },
+    {
+      "question": "What does the 'git stash' command do?",
+      "options": [
+        "Permanently deletes uncommitted changes",
+        "Temporarily saves uncommitted changes for later use",
+        "Pushes local commits to a remote repository",
+        "Merges two branches together"
+      ],
+      "correctOption": 1,
+      "points": 8
+    },
+    {
+      "question": "In CSS Flexbox, which property aligns flex items along the cross axis?",
+      "options": [
+        "justify-content",
+        "align-items",
+        "flex-direction",
+        "align-content"
+      ],
+      "correctOption": 1,
+      "points": 8
+    },
+    {
+      "question": "What is the output of `typeof null` in JavaScript?",
+      "options": ["\"null\"", "\"undefined\"", "\"object\"", "\"boolean\""],
+      "correctOption": 2,
+      "points": 10
+    },
+    {
+      "question": "Which of the following executes first in the JavaScript Event Loop?",
+      "options": [
+        "setTimeout callback",
+        "Promise.then() microtask",
+        "setInterval callback",
+        "requestAnimationFrame"
+      ],
+      "correctOption": 1,
+      "points": 10
+    },
+    {
+      "question": "In PostgreSQL, which index type is best suited for full-text search or JSONB containment queries?",
+      "options": ["B-tree", "Hash", "GIN", "BRIN"],
+      "correctOption": 2,
+      "points": 10
+    },
+    {
+      "question": "What is the primary purpose of the 'useMemo' hook in React?",
+      "options": [
+        "To cache a function definition between renders",
+        "To memoize the result of an expensive calculation between renders",
+        "To synchronize a component with an external system",
+        "To batch multiple state updates together"
+      ],
+      "correctOption": 1,
+      "points": 10
+    },
+    {
+      "question": "Which HTTP header is used by a server to indicate which origins are permitted to read response data in a browser?",
+      "options": [
+        "Access-Control-Allow-Origin",
+        "Content-Security-Policy",
+        "X-Frame-Options",
+        "Strict-Transport-Security"
+      ],
+      "correctOption": 0,
+      "points": 10
+    }
+  ]
+}
