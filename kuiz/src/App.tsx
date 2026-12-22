@@ -6,6 +6,9 @@ import ErrorEl from "./components/ErrorEl";
 import StartScreen from "./components/StartScreen";
 import type { Question, StatusType } from "./types/question";
 import QuestionEl from "./components/Question";
+import NextButton from "./components/NextButton";
+import Progress from "./components/Progress";
+import FinishScreen from "./components/FinishScreen";
 
 interface AppState {
   questions: Question[];
@@ -13,13 +16,17 @@ interface AppState {
   index: number;
   answer: null | number;
   points: number;
+  highscore: number;
 }
 
 export type AppAction =
   | { type: "dataReceived"; payload: Question[] }
   | { type: "dataFailed" }
   | { type: "start" }
-  | { type: "newAnswer"; payload: Question["correctOption"] };
+  | { type: "newAnswer"; payload: Question["correctOption"] }
+  | { type: "nextQuestion" }
+  | { type: "finish" }
+  | { type: "restart" };
 
 const initialState: AppState = {
   questions: [],
@@ -27,6 +34,7 @@ const initialState: AppState = {
   index: 0,
   answer: null,
   points: 0,
+  highscore: 0,
 };
 
 function reducer(state: AppState, action: AppAction): AppState {
@@ -48,18 +56,31 @@ function reducer(state: AppState, action: AppAction): AppState {
             ? state.points + question.points
             : state.points,
       };
+    case "nextQuestion":
+      return { ...state, index: state.index + 1, answer: null };
+    case "finish":
+      return {
+        ...state,
+        status: "finished",
+        highscore:
+          state.points > state.highscore ? state.points : state.highscore,
+      };
+    case "restart":
+      return { ...initialState, questions: state.questions, status: "ready" };
     default:
       throw new Error("Action Unknown");
   }
 }
 
 function App() {
-  const [{ status, questions, index, answer }, dispatch] = useReducer(
-    reducer,
-    initialState,
-  );
+  const [{ status, questions, index, answer, points, highscore }, dispatch] =
+    useReducer(reducer, initialState);
 
   const numQuestions = questions?.length;
+  const maxPossiblePoints = questions?.reduce(
+    (prev, acc) => prev + acc.points,
+    0,
+  );
 
   useEffect(function () {
     fetch("http://localhost:8000/questions")
@@ -82,9 +103,34 @@ function App() {
             />
           )}
           {status === "active" && (
-            <QuestionEl
-              question={questions[index]}
-              answer={answer}
+            <div className="flex flex-col gap-5">
+              <Progress
+                numQuestion={numQuestions}
+                index={index}
+                points={points}
+                maxPossiblePoints={maxPossiblePoints}
+                answer={answer}
+              />
+              <QuestionEl
+                question={questions[index]}
+                answer={answer}
+                dispatch={dispatch}
+              />
+              <div className="flex justify-end">
+                <NextButton
+                  dispatch={dispatch}
+                  answer={answer}
+                  numQuestion={numQuestions}
+                  index={index}
+                />
+              </div>
+            </div>
+          )}
+          {status === "finished" && (
+            <FinishScreen
+              points={points}
+              maxPossiblePoints={maxPossiblePoints}
+              highscore={highscore}
               dispatch={dispatch}
             />
           )}

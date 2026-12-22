@@ -87,12 +87,6 @@
       "points": 8
     },
     {
-      "question": "What is the output of `typeof null` in JavaScript?",
-      "options": ["\"null\"", "\"undefined\"", "\"object\"", "\"boolean\""],
-      "correctOption": 2,
-      "points": 10
-    },
-    {
       "question": "Which of the following executes first in the JavaScript Event Loop?",
       "options": [
         "setTimeout callback",

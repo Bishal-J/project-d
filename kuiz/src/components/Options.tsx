@@ -22,7 +22,7 @@ export default function Options({ question, answer, dispatch }: OptionsProps) {
             answer === null
               ? "cursor-pointer border-zinc-200 bg-white text-zinc-800 hover:border-indigo-300 hover:bg-indigo-50/40 hover:text-indigo-950 active:scale-[0.99]"
               : "cursor-not-allowed"
-          } ${index === answer ? "translate-x-3 shadow-sm" : ""} ${
+          } ${index === answer ? "translate-x-2 shadow-sm" : ""} ${
             answer !== null
               ? index === question.correctOption
                 ? "border-emerald-500 bg-emerald-50/80 text-emerald-950"

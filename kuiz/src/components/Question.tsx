@@ -15,7 +15,7 @@ export default function QuestionEl({
   dispatch,
 }: QuestionElProps) {
   return (
-    <div className="rounded-2xl border border-zinc-200/80 bg-white p-6 shadow-sm sm:p-8">
+    <div className="overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-6 shadow-sm sm:p-8">
       <h4 className="text-lg font-semibold leading-snug tracking-tight text-zinc-900 sm:text-xl">
         {question.question}
       </h4>
