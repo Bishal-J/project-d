@@ -4,27 +4,29 @@ import Main from "./components/Main";
 import Loader from "./components/Loader";
 import ErrorEl from "./components/ErrorEl";
 import StartScreen from "./components/StartScreen";
-
-interface Question {
-  question: string;
-  options: string[];
-  correctOption: number;
-  points: number;
-}
-
-type StatusType = "loading" | "error" | "ready" | "active" | "finished";
+import type { Question, StatusType } from "./types/question";
+import QuestionEl from "./components/Question";
 
 interface AppState {
   questions: Question[];
   status: StatusType;
+  index: number;
+  answer: null | number;
+  points: number;
 }
-type AppAction =
+
+export type AppAction =
   | { type: "dataReceived"; payload: Question[] }
-  | { type: "dataFailed" };
+  | { type: "dataFailed" }
+  | { type: "start" }
+  | { type: "newAnswer"; payload: Question["correctOption"] };
 
 const initialState: AppState = {
   questions: [],
   status: "loading",
+  index: 0,
+  answer: null,
+  points: 0,
 };
 
 function reducer(state: AppState, action: AppAction): AppState {
@@ -33,13 +35,29 @@ function reducer(state: AppState, action: AppAction): AppState {
       return { ...state, questions: action.payload, status: "ready" };
     case "dataFailed":
       return { ...state, status: "error" };
+    case "start":
+      return { ...state, status: "active" };
+    case "newAnswer":
+      const question = state.questions[state.index];
+
+      return {
+        ...state,
+        answer: action.payload,
+        points:
+          action.payload === question.correctOption
+            ? state.points + question.points
+            : state.points,
+      };
     default:
       throw new Error("Action Unknown");
   }
 }
 
 function App() {
-  const [{ status, questions }, dispatch] = useReducer(reducer, initialState);
+  const [{ status, questions, index, answer }, dispatch] = useReducer(
+    reducer,
+    initialState,
+  );
 
   const numQuestions = questions?.length;
 
@@ -47,7 +65,7 @@ function App() {
     fetch("http://localhost:8000/questions")
       .then((res) => res.json())
       .then((data) => dispatch({ type: "dataReceived", payload: data }))
-      .catch((err: unknown) => dispatch({ type: "dataFailed" }));
+      .catch(() => dispatch({ type: "dataFailed" }));
   }, []);
 
   return (
@@ -57,7 +75,19 @@ function App() {
         <Main>
           {status === "loading" && <Loader />}
           {status === "error" && <ErrorEl />}
-          {status === "ready" && <StartScreen numQuestions={numQuestions} />}
+          {status === "ready" && (
+            <StartScreen
+              numQuestions={numQuestions}
+              onStart={() => dispatch({ type: "start" })}
+            />
+          )}
+          {status === "active" && (
+            <QuestionEl
+              question={questions[index]}
+              answer={answer}
+              dispatch={dispatch}
+            />
+          )}
         </Main>
       </div>
     </div>
