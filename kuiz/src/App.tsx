@@ -1,6 +1,9 @@
 import { useEffect, useReducer } from "react";
 import Header from "./components/Header";
 import Main from "./components/Main";
+import Loader from "./components/Loader";
+import ErrorEl from "./components/ErrorEl";
+import StartScreen from "./components/StartScreen";
 
 interface Question {
   question: string;
@@ -36,7 +39,9 @@ function reducer(state: AppState, action: AppAction): AppState {
 }
 
 function App() {
-  const [state, dispatch] = useReducer(reducer, initialState);
+  const [{ status, questions }, dispatch] = useReducer(reducer, initialState);
+
+  const numQuestions = questions?.length;
 
   useEffect(function () {
     fetch("http://localhost:8000/questions")
@@ -46,12 +51,15 @@ function App() {
   }, []);
 
   return (
-    <div>
+    <div className="flex min-h-screen flex-col bg-zinc-50 text-zinc-900 antialiased selection:bg-indigo-600 selection:text-white">
       <Header />
-      <Main>
-        <p>1 / 15</p>
-        <p>Question?</p>
-      </Main>
+      <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col px-4 py-8 sm:px-6 sm:py-12">
+        <Main>
+          {status === "loading" && <Loader />}
+          {status === "error" && <ErrorEl />}
+          {status === "ready" && <StartScreen numQuestions={numQuestions} />}
+        </Main>
+      </div>
     </div>
   );
 }
