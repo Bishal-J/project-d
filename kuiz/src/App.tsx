@@ -9,6 +9,7 @@ import QuestionEl from "./components/Question";
 import NextButton from "./components/NextButton";
 import Progress from "./components/Progress";
 import FinishScreen from "./components/FinishScreen";
+import Timer from "./components/Timer";
 
 interface AppState {
   questions: Question[];
@@ -17,6 +18,7 @@ interface AppState {
   answer: null | number;
   points: number;
   highscore: number;
+  secondsRemaining: null | number;
 }
 
 export type AppAction =
@@ -26,7 +28,8 @@ export type AppAction =
   | { type: "newAnswer"; payload: Question["correctOption"] }
   | { type: "nextQuestion" }
   | { type: "finish" }
-  | { type: "restart" };
+  | { type: "restart" }
+  | { type: "tick" };
 
 const initialState: AppState = {
   questions: [],
@@ -35,7 +38,10 @@ const initialState: AppState = {
   answer: null,
   points: 0,
   highscore: 0,
+  secondsRemaining: null,
 };
+
+const SECONDS_PER_QUESTION = 35;
 
 function reducer(state: AppState, action: AppAction): AppState {
   switch (action.type) {
@@ -44,7 +50,11 @@ function reducer(state: AppState, action: AppAction): AppState {
     case "dataFailed":
       return { ...state, status: "error" };
     case "start":
-      return { ...state, status: "active" };
+      return {
+        ...state,
+        status: "active",
+        secondsRemaining: state.questions.length * SECONDS_PER_QUESTION,
+      };
     case "newAnswer":
       const question = state.questions[state.index];
 
@@ -67,14 +77,22 @@ function reducer(state: AppState, action: AppAction): AppState {
       };
     case "restart":
       return { ...initialState, questions: state.questions, status: "ready" };
+    case "tick":
+      return {
+        ...state,
+        secondsRemaining: state.secondsRemaining && state.secondsRemaining - 1,
+        status: state.secondsRemaining === 0 ? "finished" : state.status,
+      };
     default:
-      throw new Error("Action Unknown");
+      throw new Error("useReducer: Action Unknown");
   }
 }
 
 function App() {
-  const [{ status, questions, index, answer, points, highscore }, dispatch] =
-    useReducer(reducer, initialState);
+  const [
+    { status, questions, index, answer, points, highscore, secondsRemaining },
+    dispatch,
+  ] = useReducer(reducer, initialState);
 
   const numQuestions = questions?.length;
   const maxPossiblePoints = questions?.reduce(
@@ -116,7 +134,11 @@ function App() {
                 answer={answer}
                 dispatch={dispatch}
               />
-              <div className="flex justify-end">
+              <div className="flex justify-between">
+                <Timer
+                  dispatch={dispatch}
+                  secondsRemaining={secondsRemaining ?? 0}
+                />
                 <NextButton
                   dispatch={dispatch}
                   answer={answer}
