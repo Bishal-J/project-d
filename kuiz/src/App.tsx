@@ -57,7 +57,6 @@ function reducer(state: AppState, action: AppAction): AppState {
       };
     case "newAnswer":
       const question = state.questions[state.index];
-
       return {
         ...state,
         answer: action.payload,
