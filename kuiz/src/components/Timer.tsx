@@ -27,18 +27,19 @@ export default function Timer({ dispatch, secondsRemaining }: TimerProps) {
     <div
       role="timer"
       aria-live="off"
-      className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold tabular-nums shadow-sm transition-colors duration-300 ${
+      className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold tabular-nums transition-colors duration-300 ${
         isLowTime
-          ? "border-rose-200 bg-rose-50 text-rose-600"
-          : "border-zinc-200/80 bg-white text-zinc-700"
+          ? "border-red-200 bg-red-50 text-red-700"
+          : "border-slate-200 bg-white text-slate-700"
       }`}
     >
       <TimerIcon
         className={`h-4 w-4 ${
-          isLowTime ? "animate-pulse text-rose-600" : "text-indigo-600"
+          isLowTime ? "animate-pulse text-red-600" : "text-indigo-600"
         }`}
-        strokeWidth={2.25}
+        strokeWidth={2}
       />
+
       <span>
         {String(min).padStart(2, "0")}:{String(seconds).padStart(2, "0")}
       </span>

@@ -108,20 +108,24 @@ function App() {
   }, []);
 
   return (
-    <div className="flex min-h-screen flex-col bg-zinc-50 text-zinc-900 antialiased selection:bg-indigo-600 selection:text-white">
+    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900 antialiased selection:bg-indigo-100 selection:text-indigo-700">
       <Header />
-      <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col px-4 py-8 sm:px-6 sm:py-12">
+
+      <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col px-4 py-8 sm:px-6 sm:py-12 lg:py-16">
         <Main>
           {status === "loading" && <Loader />}
+
           {status === "error" && <ErrorEl />}
+
           {status === "ready" && (
             <StartScreen
               numQuestions={numQuestions}
               onStart={() => dispatch({ type: "start" })}
             />
           )}
+
           {status === "active" && (
-            <div className="flex flex-col gap-5">
+            <div className="flex flex-col gap-6 sm:gap-8">
               <Progress
                 numQuestion={numQuestions}
                 index={index}
@@ -129,16 +133,19 @@ function App() {
                 maxPossiblePoints={maxPossiblePoints}
                 answer={answer}
               />
+
               <QuestionEl
                 question={questions[index]}
                 answer={answer}
                 dispatch={dispatch}
               />
-              <div className="flex justify-between">
+
+              <div className="flex items-center justify-between gap-4">
                 <Timer
                   dispatch={dispatch}
                   secondsRemaining={secondsRemaining ?? 0}
                 />
+
                 <NextButton
                   dispatch={dispatch}
                   answer={answer}
@@ -148,6 +155,7 @@ function App() {
               </div>
             </div>
           )}
+
           {status === "finished" && (
             <FinishScreen
               points={points}
