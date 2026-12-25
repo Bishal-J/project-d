@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+/* =========================================
+   myTrips — Design System
+========================================= */
+
+@theme {
+  /* Typography */
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, monospace;
+
+  /* Colors */
+  --color-background: #faf9f6;
+  --color-foreground: #242820;
+
+  --color-primary: #536b50;
+  --color-primary-foreground: #ffffff;
+
+  --color-secondary: #eaece5;
+  --color-secondary-foreground: #3e493b;
+
+  --color-muted: #f1f0eb;
+  --color-muted-foreground: #85877f;
+
+  --color-accent: #e3e9dc;
+  --color-accent-foreground: #536b50;
+
+  --color-card: #ffffff;
+  --color-card-foreground: #242820;
+
+  --color-border: #e7e6df;
+  --color-input: #e7e6df;
+  --color-ring: #536b50;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+
+  /* Shadows */
+  --shadow-card: 0 2px 12px rgba(36, 40, 32, 0.04);
+  --shadow-card-hover: 0 8px 24px rgba(36, 40, 32, 0.08);
+}
+
+/* =========================================
+   Base Styles
+========================================= */
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    min-width: 320px;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+
+  img {
+    @apply block max-w-full;
+  }
+
+  ::selection {
+    background-color: #dce5d5;
+    color: #242820;
+  }
+}
+
+/* =========================================
+   Utilities
+========================================= */
+
+@layer utilities {
+  .container-app {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+  }
+
+  .transition-base {
+    @apply transition-all duration-200 ease-in-out;
+  }
+
+  .card-hover {
+    @apply transition-all duration-200 ease-in-out;
+  }
+
+  .card-hover:hover {
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-2px);
+  }
+}
+
+/* =========================================
+   Scrollbar
+========================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d5d6ce;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b8baaf;
+}
