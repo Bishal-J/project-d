@@ -9,7 +9,7 @@ const navLinks = [
 export default function PageNav() {
   return (
     <header className="container-app">
-      <nav className="flex h-[76px] items-center justify-between border-b border-border">
+      <nav className="flex h-19 items-center justify-between border-b border-border">
         <NavLink
           to="/"
           className="text-xl font-semibold tracking-tight text-foreground"

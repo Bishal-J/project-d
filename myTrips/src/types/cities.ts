@@ -1,18 +1,23 @@
-export interface Position {
+export interface IPosition {
   lat: number;
   lng: number;
 }
 
-export interface City {
+export interface ICity {
   id: number;
   cityName: string;
   country: string;
   emoji: string;
   date: string; // ISO 8601 date string
   notes: string;
-  position: Position;
+  position: IPosition;
 }
 
-export interface CitiesData {
-  cities: City[];
+export interface ICountry {
+  emoji: string;
+  country: string;
+}
+
+export interface ICitiesData {
+  cities: ICity[];
 }

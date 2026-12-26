@@ -1,10 +1,10 @@
-import type { City } from "../types/cities";
+import type { ICity } from "../types/cities";
 import CityItem from "./CityItem";
 import Loader from "./Loader";
 import Message from "./Message";
 
 interface CityListProps {
-  cities: City[];
+  cities: ICity[];
   isLoading: boolean;
 }
 
