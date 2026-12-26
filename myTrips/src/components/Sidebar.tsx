@@ -1,3 +1,4 @@
+import { Outlet } from "react-router-dom";
 import AppNav from "./AppNav";
 
 export default function Sidebar() {
@@ -5,7 +6,7 @@ export default function Sidebar() {
     <div>
       <AppNav />
 
-      <p>List of cities</p>
+      <Outlet />
 
       <footer>
         <p>&copy; Copyright {new Date().getFullYear()} by myTrips Inc.</p>

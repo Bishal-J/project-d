@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "server": "json-server --watch data/cities.json -p 8000",
     "lint": "oxlint",
     "preview": "vite preview"
   },

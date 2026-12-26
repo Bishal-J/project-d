@@ -1,3 +1,16 @@
+import { NavLink } from "react-router-dom";
+
 export default function AppNav() {
-  return <nav>App Navigation</nav>;
+  return (
+    <nav>
+      <ul>
+        <li>
+          <NavLink to={"cities"}>Cities</NavLink>
+        </li>
+        <li>
+          <NavLink to={"countries"}>Countries</NavLink>
+        </li>
+      </ul>
+    </nav>
+  );
 }
