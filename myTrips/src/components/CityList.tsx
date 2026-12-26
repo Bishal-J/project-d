@@ -1,5 +1,7 @@
 import type { City } from "../types/cities";
 import CityItem from "./CityItem";
+import Loader from "./Loader";
+import Message from "./Message";
 
 interface CityListProps {
   cities: City[];
@@ -7,14 +9,16 @@ interface CityListProps {
 }
 
 export default function CityList({ cities, isLoading }: CityListProps) {
-  console.log(cities);
-  if (isLoading) return <p>Loading..</p>;
+  if (isLoading) return <Loader />;
 
-  if (!cities.length)
-    return <p>Add your first city by clicking on a city on the map</p>;
+  if (!cities.length) {
+    return (
+      <Message>Add your first city by clicking on a city on the map.</Message>
+    );
+  }
 
   return (
-    <ul>
+    <ul className="space-y-3">
       {cities.map((city) => (
         <CityItem key={city.id} city={city} />
       ))}
