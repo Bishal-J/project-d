@@ -10,10 +10,18 @@ import {
 import { useEffect, useState } from "react";
 import { useCities } from "../contexts/CitiesContext";
 import type { LatLngExpression, LeafletMouseEvent } from "leaflet";
+import useGeoLocation from "../hooks/useGeoLocation";
+import GetPositionButton from "./GetPositionButton";
 
 export default function Map() {
   const { cities } = useCities();
   const [searchParams, setSearchParams] = useSearchParams();
+  const {
+    position: geoLocationPosition,
+    isLoading: isLoadingPosition,
+    getPosition,
+  } = useGeoLocation();
+
   const [mapPosition, setMapPosition] = useState<LatLngExpression>([40, 0]);
 
   const mapLat = searchParams.get("lat") ?? 0;
@@ -23,13 +31,24 @@ export default function Map() {
     if (mapLat && mapLng) setMapPosition([Number(mapLat), Number(mapLng)]);
   }, [mapLat, mapLng]);
 
+  useEffect(() => {
+    if (geoLocationPosition?.lat && geoLocationPosition?.lng)
+      setMapPosition([geoLocationPosition.lat, geoLocationPosition.lng]);
+  }, [geoLocationPosition]);
+
   return (
-    <div className="flex h-full w-full items-center justify-center bg-secondary">
+    <div className="relative h-full w-full overflow-hidden bg-secondary">
+      {!(geoLocationPosition?.lat || geoLocationPosition?.lng) && (
+        <GetPositionButton
+          onClick={getPosition}
+          isLoading={isLoadingPosition}
+        />
+      )}
       <MapContainer
         center={mapPosition}
         zoom={7}
         scrollWheelZoom={true}
-        className="h-full w-full"
+        className="z-0 h-full w-full"
       >
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
