@@ -14,7 +14,10 @@ export default function Sidebar() {
       {/* Footer */}
       <footer className="border-t border-border px-5 py-4 sm:px-6">
         <div className="flex items-center justify-between">
-          <p className="text-meta text-muted-foreground">myTrips</p>
+          <p className="font-bold tracking-[-0.04em] text-foreground">
+            my<span className="text-primary">Trips</span>
+            <span className="text-stamp">.</span>
+          </p>
 
           <p className="text-meta text-muted-foreground">
             © {new Date().getFullYear()}
