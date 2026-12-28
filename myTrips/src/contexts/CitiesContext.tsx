@@ -11,7 +11,9 @@ const BASE_URl = "http://localhost:8000";
 
 interface CitiesContextType {
   cities: ICity[];
+  currentCity: ICity | null;
   isLoading: boolean;
+  getCity: (id: string) => void;
 }
 
 interface CitiesProviderProps {
@@ -22,6 +24,7 @@ const CitiesContext = createContext<CitiesContextType | null>(null);
 
 function CitiesProvider({ children }: CitiesProviderProps) {
   const [cities, setCities] = useState<ICity[]>([]);
+  const [currentCity, setCurrentCity] = useState<ICity | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
   useEffect(function () {
@@ -40,8 +43,21 @@ function CitiesProvider({ children }: CitiesProviderProps) {
     fetchCities();
   }, []);
 
+  async function getCity(id: string): Promise<void> {
+    try {
+      setIsLoading(true);
+      const res = await fetch(`${BASE_URl}/cities/${id}`);
+      const data = await res.json();
+      setCurrentCity(data);
+    } catch {
+      alert("There was an error loading data...");
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
   return (
-    <CitiesContext.Provider value={{ cities, isLoading }}>
+    <CitiesContext.Provider value={{ cities, currentCity, isLoading, getCity }}>
       {children}
     </CitiesContext.Provider>
   );

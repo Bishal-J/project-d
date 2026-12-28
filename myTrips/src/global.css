@@ -2,67 +2,73 @@
 
 /* =========================================
    myTrips — Design System
-   Direction: Minimal / Warm / Modern
+   Direction: Warm / Archival / Minimal
 ========================================= */
 
 @theme {
   /* Typography */
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, monospace;
+  --font-heading: "Plus Jakarta Sans", "Inter", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   /* Core Colors */
-  --color-background: #f8f8f5;
-  --color-foreground: #242b24;
+  --color-background: #faf8f5;
+  --color-foreground: #18181b;
 
   /* Primary */
-  --color-primary: #607a5b;
+  --color-primary: #0f766e;
   --color-primary-foreground: #ffffff;
 
   /* Secondary */
-  --color-secondary: #eef0e9;
-  --color-secondary-foreground: #465342;
+  --color-secondary: #f1ede6;
+  --color-secondary-foreground: #18181b;
 
   /* Muted */
-  --color-muted: #f0f0eb;
-  --color-muted-foreground: #858980;
+  --color-muted: #f1ede6;
+  --color-muted-foreground: #64748b;
 
   /* Accent */
-  --color-accent: #e9ede5;
-  --color-accent-foreground: #526d4d;
+  --color-accent: #f0fdfa;
+  --color-accent-foreground: #0f766e;
+
+  /* Stamp Accent */
+  --color-stamp: #d97706;
+  --color-stamp-foreground: #ffffff;
 
   /* Surfaces */
   --color-card: #ffffff;
-  --color-card-foreground: #242b24;
+  --color-card-foreground: #18181b;
 
   --color-popover: #ffffff;
-  --color-popover-foreground: #242b24;
+  --color-popover-foreground: #18181b;
 
   /* Borders & Inputs */
-  --color-border: #e9e9e2;
-  --color-input: #e4e6df;
-  --color-ring: #82977c;
+  --color-border: #e5e0d8;
+  --color-input: #e5e0d8;
+  --color-ring: #0f766e;
 
   /* Semantic Colors */
-  --color-success: #527a58;
+  --color-success: #0f766e;
   --color-success-foreground: #ffffff;
 
-  --color-warning: #a77a3d;
+  --color-warning: #d97706;
   --color-warning-foreground: #ffffff;
 
-  --color-destructive: #c46c61;
+  --color-destructive: #dc5b52;
   --color-destructive-foreground: #ffffff;
 
   /* Radius */
   --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 18px;
-  --radius-2xl: 22px;
+  --radius-md: 8px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
 
   /* Shadows */
-  --shadow-card: 0 1px 3px rgba(36, 43, 36, 0.04);
-  --shadow-card-hover: 0 6px 20px rgba(36, 43, 36, 0.06);
-  --shadow-dropdown: 0 8px 28px rgba(36, 43, 36, 0.1);
+  --shadow-card: none;
+  --shadow-card-hover: 0 4px 16px -4px rgba(24, 24, 27, 0.06);
+  --shadow-dropdown: 0 8px 24px -4px rgba(24, 24, 27, 0.08);
+  --shadow-floating: 0 8px 24px -4px rgba(24, 24, 27, 0.08);
 }
 
 /* =========================================
@@ -84,7 +90,18 @@
     @apply bg-background text-foreground font-sans antialiased;
     min-width: 320px;
     font-size: 14px;
-    line-height: 1.6;
+    line-height: 1.5;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: -0.02em;
   }
 
   button,
@@ -126,8 +143,8 @@
   }
 
   ::selection {
-    background-color: #dce6d6;
-    color: #242b24;
+    background-color: #ccfbf1;
+    color: #18181b;
   }
 }
 
@@ -155,11 +172,38 @@
 
   .surface-card {
     @apply rounded-xl border border-border bg-card;
-    box-shadow: var(--shadow-card);
+  }
+
+  .surface-floating {
+    @apply rounded-xl border border-border bg-card;
+    box-shadow: var(--shadow-floating);
   }
 
   .text-balance {
     text-wrap: balance;
+  }
+
+  /* Monospace metadata */
+  .text-meta {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* Selected city card */
+  .city-card-active {
+    background-color: #f0fdfa;
+    border-left: 3px solid #0f766e;
+    box-shadow: var(--shadow-floating);
+  }
+
+  /* Country stamp */
+  .country-stamp {
+    @apply rounded-full;
+    background-color: #d97706;
+    color: #ffffff;
   }
 }
 
@@ -177,12 +221,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d8dcd3;
+  background: #d6d0c6;
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #b9c0b3;
+  background: #a8a196;
 }
 
 /* =========================================

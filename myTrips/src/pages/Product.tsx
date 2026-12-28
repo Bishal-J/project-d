@@ -1,26 +1,6 @@
 import { NavLink } from "react-router-dom";
+import { ArrowRight, Bookmark, MapPin, Globe2 } from "lucide-react";
 import PageNav from "../components/PageNav";
-
-const highlights = [
-  {
-    number: "01",
-    title: "Collect places",
-    description:
-      "Save the cities you've visited, the destinations you love, and the hidden gems you discover along the way.",
-  },
-  {
-    number: "02",
-    title: "Keep memories",
-    description:
-      "Bring your journeys to life with photos, personal notes, and the little details worth remembering.",
-  },
-  {
-    number: "03",
-    title: "See your world",
-    description:
-      "Look back on everywhere you've been and see your travel experiences come together in one place.",
-  },
-];
 
 export default function Product() {
   return (
@@ -30,54 +10,42 @@ export default function Product() {
       <section className="container-app py-24 sm:py-32">
         {/* Introduction */}
         <div className="mx-auto max-w-3xl text-center">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">
-            ABOUT MYTRIPS
-          </span>
+          <div className="mb-8 flex items-center justify-center gap-3">
+            <span className="h-px w-8 bg-stamp" />
+            <span className="text-meta text-stamp">About myTrips</span>
+            <span className="h-px w-8 bg-stamp" />
+          </div>
 
-          <h1 className="mt-7 text-4xl font-medium leading-[1.12] tracking-[-0.045em] sm:text-6xl">
+          <h1 className="font-heading text-4xl font-semibold leading-[1.12] tracking-[-0.045em] text-foreground sm:text-6xl">
             Not just places.
             <span className="mt-2 block text-primary">
               Stories worth keeping.
             </span>
           </h1>
 
-          <p className="mx-auto mt-7 max-w-xl text-sm leading-7 text-muted-foreground sm:text-base sm:leading-8">
+          <p className="mx-auto mt-8 max-w-xl text-[15px] leading-7 text-muted-foreground">
             A personal space for everywhere you've been, everything you've
             discovered, and the memories that make every journey special.
           </p>
         </div>
 
-        {/* Features */}
-        <div className="mx-auto mt-24 grid max-w-5xl border-y border-border sm:grid-cols-3 sm:divide-x sm:divide-border">
-          {highlights.map(({ number, title, description }) => (
-            <article key={number} className="px-6 py-9 sm:px-8 sm:py-10">
-              <span className="text-xs font-medium tracking-wider text-primary">
-                {number}
-              </span>
-
-              <h2 className="mt-7 text-lg font-medium tracking-tight">
-                {title}
-              </h2>
-
-              <p className="mt-3 text-sm leading-7 text-muted-foreground">
-                {description}
-              </p>
-            </article>
-          ))}
-        </div>
-
         {/* Closing */}
-        <div className="mt-20 flex flex-col items-center text-center">
-          <p className="text-sm text-muted-foreground">
-            Your adventures deserve to be remembered.
-          </p>
-
+        <div className="mt-24 flex flex-col items-center text-center">
           <NavLink
             to="/login"
-            className="mt-6 rounded-lg bg-primary px-7 py-3.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="group mt-6 inline-flex items-center gap-3 rounded-lg bg-primary px-7 py-3.5 text-sm font-medium text-primary-foreground transition-colors duration-200 hover:bg-primary/90"
           >
             Start your journey
+            <ArrowRight
+              size={16}
+              strokeWidth={1.5}
+              className="transition-transform duration-200 group-hover:translate-x-1"
+            />
           </NavLink>
+
+          <span className="mt-8 text-meta text-muted-foreground">
+            Made for the journeys that matter
+          </span>
         </div>
       </section>
     </main>

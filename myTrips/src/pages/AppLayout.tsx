@@ -4,11 +4,13 @@ import Sidebar from "../components/Sidebar";
 export default function AppLayout() {
   return (
     <main className="flex h-dvh w-full overflow-hidden bg-background">
-      <aside className="flex h-full w-[30%] min-w-75 max-w-105 flex-col">
+      {/* Sidebar */}
+      <aside className="relative z-10 flex h-full w-[30%] min-w-75 max-w-105 shrink-0 flex-col border-r border-border bg-background">
         <Sidebar />
       </aside>
 
-      <section className="h-full min-w-0 flex-1">
+      {/* Map Workspace */}
+      <section className="relative h-full min-w-0 flex-1 overflow-hidden bg-secondary">
         <Map />
       </section>
     </main>

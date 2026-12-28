@@ -5,11 +5,14 @@ import Message from "./Message";
 
 export default function CityList() {
   const { cities, isLoading } = useCities();
+
   if (isLoading) return <Loader />;
 
   if (!cities.length) {
     return (
-      <Message>Add your first city by clicking on a city on the map.</Message>
+      <Message>
+        Add your first city by clicking on a destination on the map.
+      </Message>
     );
   }
 
