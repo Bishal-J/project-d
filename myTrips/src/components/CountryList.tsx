@@ -1,14 +1,12 @@
-import { type ICountry, type ICity } from "../types/cities";
+import { useCities } from "../contexts/CitiesContext";
+import { type ICountry } from "../types/cities";
 import CountryItem from "./CountryItem";
 import Loader from "./Loader";
 import Message from "./Message";
 
-interface CountryListProps {
-  cities: ICity[];
-  isLoading: boolean;
-}
+export default function CountryList() {
+  const { cities, isLoading } = useCities();
 
-export default function CountryList({ cities, isLoading }: CountryListProps) {
   if (isLoading) return <Loader />;
 
   if (!cities.length) {

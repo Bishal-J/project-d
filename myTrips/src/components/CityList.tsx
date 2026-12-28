@@ -1,14 +1,10 @@
-import type { ICity } from "../types/cities";
+import { useCities } from "../contexts/CitiesContext";
 import CityItem from "./CityItem";
 import Loader from "./Loader";
 import Message from "./Message";
 
-interface CityListProps {
-  cities: ICity[];
-  isLoading: boolean;
-}
-
-export default function CityList({ cities, isLoading }: CityListProps) {
+export default function CityList() {
+  const { cities, isLoading } = useCities();
   if (isLoading) return <Loader />;
 
   if (!cities.length) {

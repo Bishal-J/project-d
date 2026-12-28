@@ -1,4 +1,10 @@
-import { createContext, useEffect, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from "react";
 import type { ICity } from "../types/cities";
 
 const BASE_URl = "http://localhost:8000";
@@ -41,4 +47,14 @@ function CitiesProvider({ children }: CitiesProviderProps) {
   );
 }
 
-export { CitiesProvider };
+function useCities() {
+  const context = useContext(CitiesContext);
+
+  if (!context) {
+    throw new Error("useCities can be used only inside CitiesProvider");
+  }
+
+  return context;
+}
+
+export { CitiesProvider, useCities };
