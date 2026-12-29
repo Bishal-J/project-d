@@ -1,4 +1,4 @@
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import {
   MapContainer,
   Marker,
@@ -12,10 +12,11 @@ import { useCities } from "../contexts/CitiesContext";
 import type { LatLngExpression, LeafletMouseEvent } from "leaflet";
 import useGeoLocation from "../hooks/useGeoLocation";
 import GetPositionButton from "./GetPositionButton";
+import useUrlPosition from "../hooks/useUrlPosition";
 
 export default function Map() {
   const { cities } = useCities();
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [mapLat, mapLng] = useUrlPosition();
   const {
     position: geoLocationPosition,
     isLoading: isLoadingPosition,
@@ -23,9 +24,6 @@ export default function Map() {
   } = useGeoLocation();
 
   const [mapPosition, setMapPosition] = useState<LatLngExpression>([40, 0]);
-
-  const mapLat = searchParams.get("lat") ?? 0;
-  const mapLng = searchParams.get("lng") ?? 0;
 
   useEffect(() => {
     if (mapLat && mapLng) setMapPosition([Number(mapLat), Number(mapLng)]);

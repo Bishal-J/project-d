@@ -1,20 +1,60 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft, MapPin, CalendarDays, NotebookPen } from "lucide-react";
 
 import Button from "./Button";
+import useUrlPosition from "../hooks/useUrlPosition";
+import Message from "./Message";
+import Loader from "./Loader";
+
+const BASE_URL = `https://api.bigdatacloud.net/data/reverse-geocode-client`;
 
 export default function Form() {
   const navigate = useNavigate();
 
+  const [lat, lng] = useUrlPosition();
+
+  const [isLoadingGeocoding, setIsLoadingGeocoding] = useState(false);
+  const [geoCodingError, setGeoCodingError] = useState("");
   const [cityName, setCityName] = useState("");
   const [country, setCountry] = useState("");
   const [date, setDate] = useState(new Date().toISOString().split("T")[0]);
   const [notes, setNotes] = useState("");
 
+  useEffect(() => {
+    async function fetchCityData() {
+      try {
+        setIsLoadingGeocoding(true);
+        setGeoCodingError("");
+        const res = await fetch(`${BASE_URL}?latitude=${lat}&longitude=${lng}`);
+        const data = await res.json();
+
+        if (!data?.countryCode)
+          throw new Error(
+            `That doesn't seem to be a city. Click somewhere else 😉`,
+          );
+
+        setCityName(data?.city || data?.locality || "");
+        setCountry(data?.countryName);
+      } catch (error: unknown) {
+        if (error instanceof Error) {
+          setGeoCodingError(error.message);
+        } else {
+          setGeoCodingError("An unexpected error occurred");
+        }
+      } finally {
+        setIsLoadingGeocoding(false);
+      }
+    }
+    fetchCityData();
+  }, [lat, lng]);
+
+  if (isLoadingGeocoding) return <Loader />;
+
+  if (geoCodingError) return <Message>{geoCodingError}</Message>;
+
   return (
     <form className="flex flex-col gap-7" onSubmit={(e) => e.preventDefault()}>
-      {/* Header */}
       <div>
         <span className="text-meta text-stamp">TRAVEL JOURNAL / NEW ENTRY</span>
 
@@ -27,7 +67,6 @@ export default function Form() {
         </p>
       </div>
 
-      {/* City */}
       <div className="space-y-2">
         <label
           htmlFor="cityName"
@@ -47,7 +86,6 @@ export default function Form() {
         />
       </div>
 
-      {/* Country */}
       <div className="space-y-2">
         <label
           htmlFor="country"
@@ -66,7 +104,6 @@ export default function Form() {
         />
       </div>
 
-      {/* Visit Date */}
       <div className="space-y-2">
         <label
           htmlFor="date"
@@ -85,7 +122,6 @@ export default function Form() {
         />
       </div>
 
-      {/* Notes */}
       <div className="space-y-2">
         <label
           htmlFor="notes"
@@ -108,7 +144,6 @@ export default function Form() {
         />
       </div>
 
-      {/* Actions */}
       <div className="flex items-center gap-3 border-t border-border pt-5">
         <Button type="primary">Add city</Button>
 
