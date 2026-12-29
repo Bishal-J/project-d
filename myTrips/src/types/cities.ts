@@ -21,3 +21,5 @@ export interface ICountry {
 export interface ICitiesData {
   cities: ICity[];
 }
+
+export type NewCity = Omit<ICity, "id">;

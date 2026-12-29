@@ -6,8 +6,8 @@ export default function useUrlPosition(): [number, number] {
   const latParam = searchParams.get("lat");
   const lngParam = searchParams.get("lng");
 
-  const lat = latParam !== null ? Number(latParam) : 0;
-  const lng = lngParam !== null ? Number(lngParam) : 0;
+  const lat = Number(latParam);
+  const lng = Number(lngParam);
 
   return [lat, lng];
 }

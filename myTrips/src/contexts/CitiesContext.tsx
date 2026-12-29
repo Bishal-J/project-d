@@ -5,7 +5,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import type { ICity } from "../types/cities";
+import type { ICity, NewCity } from "../types/cities";
 
 const BASE_URl = "http://localhost:8000";
 
@@ -13,7 +13,8 @@ interface CitiesContextType {
   cities: ICity[];
   currentCity: ICity | null;
   isLoading: boolean;
-  getCity: (id: string) => void;
+  getCity: (id: string) => Promise<void>;
+  createCity: (newCity: NewCity) => Promise<void>;
 }
 
 interface CitiesProviderProps {
@@ -56,8 +57,30 @@ function CitiesProvider({ children }: CitiesProviderProps) {
     }
   }
 
+  async function createCity(newCity: NewCity): Promise<void> {
+    try {
+      setIsLoading(true);
+      const res = await fetch(`${BASE_URl}/cities`, {
+        method: "POST",
+        body: JSON.stringify(newCity),
+        headers: {
+          "Content-Type": "aplication/json",
+        },
+      });
+      const data = await res.json();
+
+      setCities((cities) => [...cities, data]);
+    } catch {
+      alert("There was an error loading data...");
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
   return (
-    <CitiesContext.Provider value={{ cities, currentCity, isLoading, getCity }}>
+    <CitiesContext.Provider
+      value={{ cities, currentCity, isLoading, getCity, createCity }}
+    >
       {children}
     </CitiesContext.Provider>
   );

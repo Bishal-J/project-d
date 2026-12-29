@@ -1,15 +1,15 @@
-import type { ReactNode } from "react";
+import type { ComponentPropsWithoutRef } from "react";
 
-interface ButtonProps {
-  children: ReactNode;
-  onClick?: () => void;
-  type?: "primary" | "secondary" | "outline" | "ghost" | "danger";
+interface ButtonProps extends ComponentPropsWithoutRef<"button"> {
+  variant?: "primary" | "secondary" | "outline" | "ghost" | "danger";
 }
 
 export default function Button({
   children,
-  onClick,
-  type = "primary",
+  variant = "primary",
+  type = "button",
+  className = "",
+  ...rest
 }: ButtonProps) {
   const styles = {
     primary:
@@ -26,8 +26,7 @@ export default function Button({
 
   return (
     <button
-      type="button"
-      onClick={onClick}
+      type={type}
       className={`
         inline-flex min-h-10 items-center justify-center gap-2
         rounded-lg px-4 py-2.5
@@ -37,8 +36,10 @@ export default function Button({
         focus-visible:ring-primary focus-visible:ring-offset-2
         focus-visible:ring-offset-background
         disabled:pointer-events-none disabled:opacity-50
-        ${styles[type]}
+        ${styles[variant]}
+        ${className}
       `}
+      {...rest}
     >
       {children}
     </button>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type SubmitEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft, MapPin, CalendarDays, NotebookPen } from "lucide-react";
 
@@ -6,6 +6,8 @@ import Button from "./Button";
 import useUrlPosition from "../hooks/useUrlPosition";
 import Message from "./Message";
 import Loader from "./Loader";
+import type { NewCity } from "../types/cities";
+import { useCities } from "../contexts/CitiesContext";
 
 const BASE_URL = `https://api.bigdatacloud.net/data/reverse-geocode-client`;
 
@@ -13,15 +15,18 @@ export default function Form() {
   const navigate = useNavigate();
 
   const [lat, lng] = useUrlPosition();
+  const { createCity, isLoading } = useCities();
 
   const [isLoadingGeocoding, setIsLoadingGeocoding] = useState(false);
   const [geoCodingError, setGeoCodingError] = useState("");
   const [cityName, setCityName] = useState("");
   const [country, setCountry] = useState("");
+  const [emoji, setEmoji] = useState("");
   const [date, setDate] = useState(new Date().toISOString().split("T")[0]);
   const [notes, setNotes] = useState("");
 
   useEffect(() => {
+    if (!lat && !lng) return;
     async function fetchCityData() {
       try {
         setIsLoadingGeocoding(true);
@@ -36,6 +41,7 @@ export default function Form() {
 
         setCityName(data?.city || data?.locality || "");
         setCountry(data?.countryName);
+        setEmoji(data?.countryCode);
       } catch (error: unknown) {
         if (error instanceof Error) {
           setGeoCodingError(error.message);
@@ -49,12 +55,41 @@ export default function Form() {
     fetchCityData();
   }, [lat, lng]);
 
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    if (!cityName || !date) return;
+
+    const newCity: NewCity = {
+      cityName,
+      country,
+      date,
+      notes,
+      emoji,
+      position: {
+        lat,
+        lng,
+      },
+    };
+
+    await createCity(newCity).then(() => {
+      navigate("/app/cities");
+    });
+  }
+
   if (isLoadingGeocoding) return <Loader />;
+
+  if (!lat && !lng) {
+    return <Message>Start by clicking somewhere on the map!</Message>;
+  }
 
   if (geoCodingError) return <Message>{geoCodingError}</Message>;
 
   return (
-    <form className="flex flex-col gap-7" onSubmit={(e) => e.preventDefault()}>
+    <form
+      className={`flex flex-col gap-7 ${isLoading ? "opacity-30" : ""}`}
+      onSubmit={handleSubmit}
+    >
       <div>
         <span className="text-meta text-stamp">TRAVEL JOURNAL / NEW ENTRY</span>
 
@@ -145,9 +180,11 @@ export default function Form() {
       </div>
 
       <div className="flex items-center gap-3 border-t border-border pt-5">
-        <Button type="primary">Add city</Button>
+        <Button variant="primary" type="submit" disabled={isLoading}>
+          Add city
+        </Button>
 
-        <Button type="ghost" onClick={() => navigate("/app/cities")}>
+        <Button variant="ghost" onClick={() => navigate("/app/cities")}>
           <span className="inline-flex items-center gap-2">
             <ArrowLeft size={14} strokeWidth={1.5} />
             Back
