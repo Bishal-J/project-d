@@ -4,7 +4,7 @@ export interface IPosition {
 }
 
 export interface ICity {
-  id: number;
+  id: string;
   cityName: string;
   country: string;
   emoji: string;
