@@ -18,7 +18,7 @@ export default function CityItem({ city }: CityItemProps) {
 
   function handleClick(e: MouseEvent<HTMLButtonElement>) {
     e.preventDefault();
-    deleteCity(id);
+    deleteCity(String(id));
   }
 
   return (

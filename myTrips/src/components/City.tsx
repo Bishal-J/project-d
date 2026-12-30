@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, ExternalLink, CalendarDays, MapPin } from "lucide-react";
 
-import { convertToEmoji, formatDate } from "../utils/helpers";
+import { formatDate } from "../utils/helpers";
 import Button from "./Button";
 import Loader from "./Loader";
 import { useCities } from "../contexts/CitiesContext";
@@ -30,7 +30,7 @@ export default function City() {
 
         <div className="mt-3 flex items-center gap-3">
           <span className="flex size-12 shrink-0 items-center justify-center rounded-xl border border-border bg-card text-2xl">
-            {convertToEmoji(currentCity.emoji)}
+            {currentCity.emoji}
           </span>
 
           <h1 className="min-w-0 font-heading text-2xl font-semibold tracking-[-0.04em] text-foreground">

@@ -37,18 +37,6 @@
       "id": "98443197"
     },
     {
-      "cityName": "Bengaluru",
-      "country": "India",
-      "date": "2026-12-29",
-      "notes": "",
-      "emoji": "IN",
-      "position": {
-        "lat": 12.908198108318507,
-        "lng": 77.60742187500001
-      },
-      "id": "xQ5XBgilnKM"
-    },
-    {
       "cityName": "Ghodaghodi",
       "country": "Nepal",
       "date": "2026-12-29",
@@ -61,16 +49,16 @@
       "id": "gz3Wo1GBeFQ"
     },
     {
-      "cityName": "Cassino",
+      "cityName": "Pietraroja",
       "country": "Italy",
-      "date": "2026-12-29",
-      "notes": "need to visit",
+      "date": "2026-12-30",
+      "notes": "",
       "emoji": "IT",
       "position": {
-        "lat": 41.47566020027821,
-        "lng": 13.798828125000002
+        "lat": 41.343824581185714,
+        "lng": 14.589843750000002
       },
-      "id": "g6REUHJxUrw"
+      "id": "riKbEZYoLfA"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
