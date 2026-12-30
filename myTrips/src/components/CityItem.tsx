@@ -4,16 +4,22 @@ import { Link } from "react-router-dom";
 import type { ICity } from "../types/cities";
 import { formatDate } from "../utils/helpers";
 import { useCities } from "../contexts/CitiesContext";
+import type { MouseEvent } from "react";
 
 interface CityItemProps {
   city: ICity;
 }
 
 export default function CityItem({ city }: CityItemProps) {
-  const { currentCity } = useCities();
+  const { currentCity, deleteCity } = useCities();
 
   const { id, cityName, date, emoji, position } = city;
   const isActive = currentCity?.id === id;
+
+  function handleClick(e: MouseEvent<HTMLButtonElement>) {
+    e.preventDefault();
+    deleteCity(id);
+  }
 
   return (
     <li>
@@ -59,6 +65,7 @@ export default function CityItem({ city }: CityItemProps) {
         <button
           type="button"
           aria-label={`Remove ${cityName}`}
+          onClick={handleClick}
           className="mr-3 flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground opacity-0 transition-all duration-200 hover:bg-secondary hover:text-destructive group-hover:opacity-100 focus-visible:opacity-100"
         >
           <X size={15} strokeWidth={1.5} />

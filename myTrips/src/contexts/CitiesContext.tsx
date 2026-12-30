@@ -15,6 +15,7 @@ interface CitiesContextType {
   isLoading: boolean;
   getCity: (id: string) => Promise<void>;
   createCity: (newCity: NewCity) => Promise<void>;
+  deleteCity: (id: number) => Promise<void>;
 }
 
 interface CitiesProviderProps {
@@ -71,6 +72,21 @@ function CitiesProvider({ children }: CitiesProviderProps) {
 
       setCities((cities) => [...cities, data]);
     } catch {
+      alert("There was an error creating city...");
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
+  async function deleteCity(id: number): Promise<void> {
+    try {
+      setIsLoading(true);
+      await fetch(`${BASE_URl}/cities/${id}`, {
+        method: "DELETE",
+      });
+
+      setCities((cities) => cities.filter((city) => city?.id !== id));
+    } catch {
       alert("There was an error loading data...");
     } finally {
       setIsLoading(false);
@@ -79,7 +95,14 @@ function CitiesProvider({ children }: CitiesProviderProps) {
 
   return (
     <CitiesContext.Provider
-      value={{ cities, currentCity, isLoading, getCity, createCity }}
+      value={{
+        cities,
+        currentCity,
+        isLoading,
+        getCity,
+        createCity,
+        deleteCity,
+      }}
     >
       {children}
     </CitiesContext.Provider>

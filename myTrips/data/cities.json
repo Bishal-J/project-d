@@ -61,18 +61,6 @@
       "id": "gz3Wo1GBeFQ"
     },
     {
-      "cityName": "Meteora Municipality",
-      "country": "Greece",
-      "date": "2026-12-29",
-      "notes": "Need to visit",
-      "emoji": "GR",
-      "position": {
-        "lat": 39.774769485295465,
-        "lng": 21.489257812500004
-      },
-      "id": "CrwVUluQL38"
-    },
-    {
       "cityName": "Cassino",
       "country": "Italy",
       "date": "2026-12-29",
@@ -83,30 +71,6 @@
         "lng": 13.798828125000002
       },
       "id": "g6REUHJxUrw"
-    },
-    {
-      "cityName": "Yeniseyskiy Rayon",
-      "country": "Russian Federation",
-      "date": "2026-12-29",
-      "notes": "",
-      "emoji": "RU",
-      "position": {
-        "lat": 60.326947742998414,
-        "lng": 90.87890625000001
-      },
-      "id": "nUQ8ZXy0LPs"
-    },
-    {
-      "cityName": "Yeniseyskiy Rayon",
-      "country": "Russian Federation",
-      "date": "2026-12-29",
-      "notes": "",
-      "emoji": "RU",
-      "position": {
-        "lat": 59.933000423746336,
-        "lng": 87.46215820312501
-      },
-      "id": "C3X9KNGzdas"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
