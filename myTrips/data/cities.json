@@ -59,6 +59,18 @@
         "lng": 14.589843750000002
       },
       "id": "riKbEZYoLfA"
+    },
+    {
+      "cityName": "Bangad Kupinde",
+      "country": "Nepal",
+      "date": "2026-12-31",
+      "notes": "Mai yaha pe gaya tha last year",
+      "emoji": "NP",
+      "position": {
+        "lat": 28.401064827220896,
+        "lng": 82.03491210937501
+      },
+      "id": "qHatY0Zt-ns"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
