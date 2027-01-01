@@ -23,7 +23,7 @@ export default function Map() {
     getPosition,
   } = useGeoLocation();
 
-  const [mapPosition, setMapPosition] = useState<LatLngExpression>([40, 0]);
+  const [mapPosition, setMapPosition] = useState<LatLngExpression>([21, 79]);
 
   useEffect(() => {
     if (mapLat && mapLng) setMapPosition([Number(mapLat), Number(mapLng)]);
@@ -44,8 +44,14 @@ export default function Map() {
       )}
       <MapContainer
         center={mapPosition}
-        zoom={7}
         scrollWheelZoom={true}
+        zoom={6}
+        minZoom={2}
+        maxBounds={[
+          [-90, -180],
+          [90, 180],
+        ]}
+        maxBoundsViscosity={1.0}
         className="z-0 h-full w-full"
       >
         <TileLayer
