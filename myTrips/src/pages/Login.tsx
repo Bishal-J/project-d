@@ -1,14 +1,32 @@
-import { useState, type SubmitEvent } from "react";
+import { useEffect, useState, type SubmitEvent } from "react";
 import { ArrowRight } from "lucide-react";
 import PageNav from "../components/PageNav";
+import { useAuth } from "../contexts/FakeAuthContext";
+import { useNavigate } from "react-router-dom";
 
 export default function Login() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const navigate = useNavigate();
+  const { login, isAuthenticated } = useAuth();
+
+  const [email, setEmail] = useState("neila@example.com");
+  const [password, setPassword] = useState("neilaExampleA122");
 
   function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
+
+    if (email && password) {
+      login(email, password);
+    }
   }
+
+  useEffect(
+    function () {
+      if (isAuthenticated) {
+        navigate("/app", { replace: true });
+      }
+    },
+    [isAuthenticated, navigate],
+  );
 
   return (
     <main className="min-h-screen">
@@ -16,7 +34,6 @@ export default function Login() {
 
       <section className="container-app flex min-h-[calc(100svh-76px)] flex-col items-center justify-center py-20">
         <div className="w-full max-w-100">
-          {/* Header */}
           <div className="mb-9 text-center">
             <span className="text-meta text-stamp">
               Your travel journal awaits
@@ -31,10 +48,8 @@ export default function Login() {
             </p>
           </div>
 
-          {/* Login Form */}
           <div className="rounded-xl border border-border bg-card p-6 sm:p-8">
             <form onSubmit={handleSubmit} className="space-y-5">
-              {/* Email */}
               <div>
                 <label
                   htmlFor="email"
@@ -55,7 +70,6 @@ export default function Login() {
                 />
               </div>
 
-              {/* Password */}
               <div>
                 <label
                   htmlFor="password"
@@ -76,7 +90,6 @@ export default function Login() {
                 />
               </div>
 
-              {/* Submit */}
               <button
                 type="submit"
                 className="group flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-primary text-sm font-medium text-primary-foreground transition-colors duration-200 hover:bg-primary/90"
@@ -91,7 +104,6 @@ export default function Login() {
             </form>
           </div>
 
-          {/* Footer */}
           <p className="mt-8 text-center text-meta text-muted-foreground">
             A home for everywhere you've been
           </p>

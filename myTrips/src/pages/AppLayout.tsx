@@ -1,5 +1,6 @@
 import Map from "../components/Map";
 import Sidebar from "../components/Sidebar";
+import User from "../components/User";
 
 export default function AppLayout() {
   return (
@@ -12,6 +13,7 @@ export default function AppLayout() {
       {/* Map Workspace */}
       <section className="relative h-full min-w-0 flex-1 overflow-hidden bg-secondary">
         <Map />
+        <User />
       </section>
     </main>
   );
