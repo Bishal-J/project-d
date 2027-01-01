@@ -1,10 +1,10 @@
-import { X } from "lucide-react";
+import { X, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
+import type { MouseEvent } from "react";
 
 import type { ICity } from "../types/cities";
 import { formatDate } from "../utils/helpers";
 import { useCities } from "../contexts/CitiesContext";
-import type { MouseEvent } from "react";
 
 interface CityItemProps {
   city: ICity;
@@ -18,57 +18,65 @@ export default function CityItem({ city }: CityItemProps) {
 
   function handleClick(e: MouseEvent<HTMLButtonElement>) {
     e.preventDefault();
+    e.stopPropagation();
     deleteCity(String(id));
   }
 
   return (
     <li>
       <div
-        className={`group relative flex items-center gap-3 overflow-hidden rounded-xl border transition-colors duration-200 ${
+        className={`group relative flex items-center rounded-xl border transition-colors duration-200 ${
           isActive
-            ? "border-primary/20 bg-accent shadow-floating"
-            : "border-border bg-card hover:border-primary/30"
+            ? "city-card-active border-primary/20"
+            : "border-border bg-card hover:border-primary/30 hover:bg-accent/40"
         }`}
       >
-        {/* Active Indicator */}
-        <div
-          className={`absolute inset-y-0 left-0 w-0.75 ${
-            isActive ? "bg-primary" : "bg-transparent"
-          }`}
-        />
-
-        {/* City Link */}
         <Link
           to={`${id}?lat=${position.lat}&lng=${position.lng}`}
-          className="flex min-w-0 flex-1 items-center gap-3 py-3.5 pl-4 pr-1"
+          aria-current={isActive ? "page" : undefined}
+          className="flex min-w-0 flex-1 items-center gap-3 py-3 pl-3.5 pr-1"
         >
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-secondary text-xl">
-            {emoji}
+          {/* Country flag */}
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-border bg-background">
+            <span
+              className={`fi fi-${emoji.toLowerCase()}`}
+              role="img"
+              aria-label={`${cityName} flag`}
+            />
           </span>
 
+          {/* Destination details */}
           <div className="min-w-0 flex-1">
             <h3
-              className={`truncate text-sm font-semibold tracking-tight ${
+              className={`truncate text-[13px] font-semibold tracking-tight ${
                 isActive ? "text-primary" : "text-foreground"
               }`}
             >
               {cityName}
             </h3>
 
-            <time className="mt-1 block text-meta text-muted-foreground">
-              {formatDate(date)}
-            </time>
+            <div className="mt-1 flex items-center gap-1.5">
+              <MapPin
+                size={11}
+                strokeWidth={1.6}
+                className="shrink-0 text-muted-foreground"
+              />
+              <time className="truncate text-[10px] font-medium uppercase tracking-[0.06em] text-muted-foreground">
+                {formatDate(date)}
+              </time>
+            </div>
           </div>
         </Link>
 
-        {/* Remove Button */}
+        {/* Remove destination */}
         <button
           type="button"
           aria-label={`Remove ${cityName}`}
+          title={`Remove ${cityName}`}
           onClick={handleClick}
-          className="mr-3 flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground opacity-0 transition-all duration-200 hover:bg-secondary hover:text-destructive group-hover:opacity-100 focus-visible:opacity-100"
+          className="mr-2 flex size-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-secondary hover:text-destructive focus-visible:text-destructive sm:opacity-0 sm:group-hover:opacity-100"
         >
-          <X size={15} strokeWidth={1.5} />
+          <X size={15} strokeWidth={1.6} />
         </button>
       </div>
     </li>
