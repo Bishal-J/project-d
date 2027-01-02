@@ -1,23 +1,11 @@
-import type { Dispatch } from "react";
-import type { AppAction } from "../App";
-import type { Question } from "../types/question";
+import { useQuiz } from "../contexts/QuizContext";
 
-interface NextButtonProps {
-  dispatch: Dispatch<AppAction>;
-  answer: Question["correctOption"] | null;
-  index: number;
-  numQuestion: number;
-}
+export default function NextButton() {
+  const { dispatch, answer, index, numQuestions } = useQuiz();
 
-export default function NextButton({
-  dispatch,
-  answer,
-  index,
-  numQuestion,
-}: NextButtonProps) {
   if (answer === null) return null;
 
-  if (index < numQuestion - 1)
+  if (index < numQuestions - 1)
     return (
       <button
         onClick={() => dispatch({ type: "nextQuestion" })}
@@ -27,7 +15,7 @@ export default function NextButton({
       </button>
     );
 
-  if (index === numQuestion - 1)
+  if (index === numQuestions - 1)
     return (
       <button
         onClick={() => dispatch({ type: "finish" })}

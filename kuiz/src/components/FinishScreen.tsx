@@ -1,20 +1,9 @@
 import { Trophy } from "lucide-react";
-import type { Dispatch } from "react";
-import type { AppAction } from "../App";
+import { useQuiz } from "../contexts/QuizContext";
 
-interface FinishScreenProps {
-  points: number;
-  maxPossiblePoints: number;
-  highscore: number;
-  dispatch: Dispatch<AppAction>;
-}
+export default function FinishScreen() {
+  const { points, maxPossiblePoints, highscore, dispatch } = useQuiz();
 
-export default function FinishScreen({
-  points,
-  maxPossiblePoints,
-  highscore,
-  dispatch,
-}: FinishScreenProps) {
   const percentage = (points / maxPossiblePoints) * 100;
 
   return (

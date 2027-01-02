@@ -1,19 +1,13 @@
-import type { Dispatch } from "react";
-import type { AppAction } from "../App";
-import type { Question } from "../types/question";
+import { useQuiz } from "../contexts/QuizContext";
 
-interface OptionsProps {
-  question: Question;
-  answer: Question["correctOption"] | null;
-  dispatch: Dispatch<AppAction>;
-}
+export default function Options() {
+  const { questions, index, answer, dispatch } = useQuiz();
 
-export default function Options({ question, answer, dispatch }: OptionsProps) {
   const hasAnswered = answer !== null;
 
   return (
     <div className="mt-6 flex flex-col gap-3">
-      {question.options.map((option, index) => (
+      {questions[index].options.map((option, index) => (
         <button
           key={option}
           onClick={() => dispatch({ type: "newAnswer", payload: index })}
@@ -24,7 +18,7 @@ export default function Options({ question, answer, dispatch }: OptionsProps) {
               : "cursor-not-allowed"
           } ${index === answer ? "translate-x-1 shadow-sm" : ""} ${
             answer !== null
-              ? index === question.correctOption
+              ? index === questions[index].correctOption
                 ? "border-green-300 bg-green-50 text-green-800"
                 : index === answer
                   ? "border-red-300 bg-red-50 text-red-800"

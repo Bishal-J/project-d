@@ -1,14 +1,9 @@
 import { ArrowRight, HelpCircle } from "lucide-react";
+import { useQuiz } from "../contexts/QuizContext";
 
-interface StartScreenProps {
-  numQuestions?: number;
-  onStart?: () => void;
-}
+export default function StartScreen() {
+  const { numQuestions, dispatch } = useQuiz();
 
-export default function StartScreen({
-  numQuestions,
-  onStart,
-}: StartScreenProps) {
   return (
     <div className="flex flex-col items-center rounded-2xl border border-slate-200 bg-white px-6 py-14 text-center shadow-sm sm:px-10 sm:py-16">
       <div className="inline-flex items-center gap-2 rounded-full border border-indigo-100 bg-indigo-50 px-3.5 py-1.5 text-xs font-semibold text-indigo-700">
@@ -27,7 +22,7 @@ export default function StartScreen({
 
       <button
         type="button"
-        onClick={onStart}
+        onClick={() => dispatch({ type: "start" })}
         className="mt-8 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 active:scale-[0.98]"
       >
         <span>Let&apos;s Start</span>

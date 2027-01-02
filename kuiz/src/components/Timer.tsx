@@ -1,16 +1,14 @@
-import { useEffect, type Dispatch } from "react";
+import { useEffect } from "react";
 import { Timer as TimerIcon } from "lucide-react";
-import type { AppAction } from "../App";
+import { useQuiz } from "../contexts/QuizContext";
 
-interface TimerProps {
-  dispatch: Dispatch<AppAction>;
-  secondsRemaining: number;
-}
+export default function Timer() {
+  const { dispatch, secondsRemaining } = useQuiz();
 
-export default function Timer({ dispatch, secondsRemaining }: TimerProps) {
-  const min = Math.floor(secondsRemaining / 60);
-  const seconds = secondsRemaining % 60;
-  const isLowTime = secondsRemaining <= 30;
+  const remainingTime = secondsRemaining ?? 0;
+  const min = Math.floor(remainingTime / 60);
+  const seconds = remainingTime % 60;
+  const isLowTime = remainingTime <= 30;
 
   useEffect(
     function () {
